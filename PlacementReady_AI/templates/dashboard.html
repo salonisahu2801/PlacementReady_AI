@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Dashboard · PlacementReady AI{% endblock %}
+{% block content %}
+<div class="section-heading"><div><span class="eyebrow">YOUR OVERVIEW</span><h2>Placement dashboard</h2><p class="muted">A clear view of your preparation, progress and next steps.</p></div><a class="btn btn-primary" href="{{ url_for('resume') }}">Analyze resume +</a></div>
+<div class="metric-grid">
+ <div class="metric-card"><div class="metric-top">Placement readiness <span>✦</span></div><div class="metric-number">{{ progress.readiness }}<small>/100</small></div><div class="metric-foot">Preparation indicator</div></div>
+ <div class="metric-card"><div class="metric-top">Resume score <span>▤</span></div><div class="metric-number">{{ resume.score if resume else 0 }}<small>/100</small></div><div class="metric-foot">{{ 'Latest resume analyzed' if resume else 'Upload your resume to begin' }}</div></div>
+ <div class="metric-card"><div class="metric-top">Tasks completed <span>✓</span></div><div class="metric-number">{{ done }}<small>/{{ total }}</small></div><div class="metric-foot">Learning roadmap progress</div></div>
+ <div class="metric-card"><div class="metric-top">Interview average <span>◎</span></div><div class="metric-number">{{ progress.interview_average }}<small>/100</small></div><div class="metric-foot">Based on submitted answers</div></div>
+</div>
+<div class="content-grid">
+ <div class="panel-card"><div class="panel-head"><div><h5>Preparation progress</h5><p class="muted">Your current learning completion</p></div><span class="panel-icon">◷</span></div><div class="progress-track"><div class="progress-fill" style="width:{{ progress.task_completion }}%"></div></div><div class="progress-caption"><b>{{ progress.task_completion }}%</b><span>{{ done }} of {{ total }} tasks completed</span></div><div class="quick-actions"><a href="{{ url_for('roadmap') }}">Open roadmap →</a><a href="{{ url_for('interview') }}">Practice interview →</a></div></div>
+ <div class="panel-card"><div class="panel-head"><div><h5>AI activity</h5><p class="muted">Recent agent actions</p></div><span class="panel-icon">✧</span></div>{% for log in logs %}<div class="activity-row"><span class="activity-dot"></span><div><b>{{ log.agent }}</b><small>{{ log.action }}</small></div></div>{% else %}<div class="empty-state">Your AI agent activity will appear here as you use the platform.</div>{% endfor %}</div>
+</div>
+<div class="panel-card mt-4"><div class="panel-head"><div><h5>Next recommended actions</h5><p class="muted">Small steps that move your preparation forward.</p></div><a href="{{ url_for('roadmap') }}">View all →</a></div><div class="task-list">{% for task in tasks %}<div class="task-row"><span class="task-check {{ 'checked' if task.completed else '' }}">{{ '✓' if task.completed else '○' }}</span><div><b>{{ task.task }}</b><small>{{ task.category }}</small></div></div>{% else %}<div class="empty-state">Start by uploading your resume, exploring job matches and generating your first roadmap.</div>{% endfor %}</div></div>
+<p class="disclaimer">Placement readiness is an internal preparation indicator, not a prediction or guarantee of hiring.</p>
+{% endblock %}

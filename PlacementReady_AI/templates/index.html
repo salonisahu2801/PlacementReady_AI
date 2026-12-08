@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}PlacementReady AI{% endblock %}
+{% block content %}
+<section class="hero-wrap">
+  <div class="hero-copy"><div class="hero-tag"><span class="live-dot"></span> YOUR PERSONAL AI PLACEMENT MENTOR</div>
+    <h1>Prepare smarter.<br><span>Get placement ready.</span></h1>
+    <p>One intelligent workspace to understand your skills, discover career opportunities and prepare with a personalized AI-powered roadmap.</p>
+    <div class="d-flex gap-3 flex-wrap"><a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">Get started <span>→</span></a><a class="btn btn-outline-light btn-lg" href="{{ url_for('login') }}">Sign in</a></div>
+    <div class="hero-stats"><div><b>6</b><small>AI agents</small></div><div><b>360°</b><small>Preparation view</small></div><div><b>24/7</b><small>Self-paced learning</small></div></div>
+  </div>
+  <div class="hero-visual"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core-card"><div class="core-icon">✦</div><h4>Placement Intelligence</h4><p>Analyze · Learn · Improve</p><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>YOUR NEXT OPPORTUNITY STARTS HERE</small></div><div class="float-chip chip-one">✧ Resume insights</div><div class="float-chip chip-two">⌁ Skill intelligence</div></div>
+</section>
+<section class="feature-grid"><div><span>01</span><h5>Understand your profile</h5><p>Get resume insights and skill-gap reports.</p></div><div><span>02</span><h5>Find your direction</h5><p>Match your skills with relevant job roles.</p></div><div><span>03</span><h5>Prepare consistently</h5><p>Follow a roadmap and practice interviews.</p></div></section>
+{% endblock %}

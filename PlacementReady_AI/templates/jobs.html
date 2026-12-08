@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Job matching{% endblock %}
+{% block content %}<div class="section-heading"><div><span class="eyebrow">AGENT 02 · OPPORTUNITY DISCOVERY</span><h2>Recommended job roles</h2><p class="muted">Explore how your resume relates to sample job descriptions.</p></div></div>
+{% if not has_resume %}<div class="panel-card empty-state">Upload a resume first to calculate job matches. <a href="{{ url_for('resume') }}">Analyze resume →</a></div>{% else %}
+<div class="job-list">{% for job in jobs %}<div class="panel-card job-card"><div class="job-logo">{{ job.company[0] }}</div><div class="job-info"><h5>{{ job.title }}</h5><p>{{ job.company }}</p><div class="skill-tags">{% for skill in job.skills.split(',') %}<span>{{ skill.strip() }}</span>{% endfor %}</div></div><div class="match-score"><b>{{ job.match }}%</b><small>text similarity</small></div></div>{% endfor %}</div><p class="disclaimer">Match percentages use TF-IDF text similarity. They are not hiring decisions or a complete assessment of your abilities.</p>{% endif %}
+{% endblock %}
